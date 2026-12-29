@@ -28,7 +28,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.siteUrl),
   title: {
-    default: "Abhishek Kumar — Software Engineer",
+    default: "Abhishek Kumar | Software Engineer",
     template: "%s | Abhishek Kumar",
   },
   description:
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Abhishek Kumar", url: SITE_CONFIG.github }],
   openGraph: {
-    title: "Abhishek Kumar — Software Engineer",
+    title: "Abhishek Kumar | Software Engineer",
     description:
       "React/Next.js enterprise products, 512-node C++17 routing simulator, hybrid AWS infrastructure suite, and ARC Prize 2026 research.",
     type: "website",
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Abhishek Kumar — Software Engineer",
+    title: "Abhishek Kumar | Software Engineer",
     description:
       "Portfolio of Abhishek Kumar (B.Tech CSE, Galgotias University 2023–2027).",
   },

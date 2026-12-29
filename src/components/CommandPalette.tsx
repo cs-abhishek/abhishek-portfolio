@@ -71,7 +71,7 @@ export function CommandPalette({
       items.push({
         id: `lens-${lens.id}`,
         group: "Role Lenses",
-        label: `Work — ${lens.label}`,
+        label: `Work: ${lens.label}`,
         meta: lens.id === "all" ? "/work" : `/work?lens=${lens.id}`,
         icon: "lens",
         action: () => {

@@ -184,7 +184,7 @@ export function HomeClient() {
           </div>
         </div>
 
-        {/* Right 5 cols — Dynamic Spatial Glass Deck */}
+        {/* Right 5 cols: Dynamic Spatial Glass Deck */}
         <div className="lg:col-span-5">
           <HeroSpatialDeck />
         </div>
@@ -241,8 +241,8 @@ export function HomeClient() {
                     grad: "from-[#F26419] to-[#F59E0B]",
                     title: EDUCATION[0].institution,
                     role: "B.Tech CSE",
-                    year: "2023–27",
-                    pill: "7.3 CGPA",
+                    year: "2023-27",
+                    pill: "GATE '27",
                     pillStyle: "bg-orange-50 text-orange-700",
                   },
                 ].map((row) => (

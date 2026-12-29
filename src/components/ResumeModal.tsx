@@ -51,7 +51,7 @@ export function ResumeModal({ open, onClose, hasResume = false }: ResumeModalPro
                 </span>
                 <div>
                   <div className="text-sm font-semibold text-[#111111]">
-                    Abhishek Kumar — Resume
+                    Abhishek Kumar | Resume
                   </div>
                   <div className="font-mono text-[11px] text-[#71717A]">
                     {SITE_CONFIG.resumePath}

@@ -110,7 +110,7 @@ export function SiteShell({
   const copyText = useCallback(
     async (text: string, label: string) => {
       const ok = await copyToClipboard(text);
-      showToast(ok ? label : `Copy failed — ${text}`);
+      showToast(ok ? label : `Copy failed: ${text}`);
     },
     [showToast]
   );

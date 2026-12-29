@@ -37,7 +37,7 @@ export function ProjectCard({ project, highlightBadge }: ProjectCardProps) {
         <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#0B0D12] shadow-[0_10px_24px_-10px_rgba(15,23,42,0.28)]">
           <Image
             src={project.image}
-            alt={`${project.title} — ${project.subtitle}`}
+            alt={`${project.title}: ${project.subtitle}`}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 520px"
             className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"

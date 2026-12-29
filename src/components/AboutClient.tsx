@@ -45,14 +45,14 @@ function StudioPhotoFrame({
     <PrismCard tint={index === 0 ? "#2563EB" : index === 1 ? "#EC4899" : "#059669"} className="p-3.5">
       <div
         className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-[18px] border border-white/80"
-        style={{ background: FRAME_GRADS[index % FRAME_GRADS.length] }}
+        style={{ background: showImage ? "#000000" : FRAME_GRADS[index % FRAME_GRADS.length] }}
       >
         {showImage ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={image}
             alt={title}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
             onError={() => setFailed(true)}
           />
         ) : (
@@ -90,7 +90,7 @@ export function AboutClient({ hasPortrait, availablePhotos }: AboutClientProps) 
             <span className="lens-gradient-text">thoughtful craft.</span>
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-[#475569]">
-            I&apos;m Abhishek Kumar — originally from{" "}
+            I&apos;m Abhishek Kumar, originally from{" "}
             <span className="font-semibold text-[#0F172A]">{SITE_CONFIG.hometown}</span> and
             currently based in{" "}
             <span className="font-semibold text-[#0F172A]">Greater Noida, Uttar Pradesh</span>{" "}

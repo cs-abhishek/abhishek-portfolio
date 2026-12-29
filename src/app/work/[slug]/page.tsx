@@ -32,7 +32,7 @@ export async function generateMetadata({
     title: project.title,
     description: project.summary,
     openGraph: {
-      title: `${project.title} — Abhishek Kumar`,
+      title: `${project.title} | Abhishek Kumar`,
       description: project.subtitle,
     },
   };

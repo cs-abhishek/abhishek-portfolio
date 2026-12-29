@@ -1,4 +1,4 @@
-# Abhishek Kumar — Editorial Engineering Portfolio
+# Abhishek Kumar | Editorial Engineering Portfolio
 
 Multi-page, light-mode editorial Bento portfolio built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4**, **Framer Motion**, **Lucide React**, and **Mermaid v13**.
 
@@ -18,7 +18,7 @@ Multi-page, light-mode editorial Bento portfolio built with **Next.js 16 (App Ro
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Editorial Bento Hub — inline portrait hero, 6 Bento cards (Experience, Featured Work, On Repeat, Bookshelf, Greater Noida Map, interactive `How I Engineer` 5-step card), and Selected Work teaser row |
+| `/` | Editorial Bento Hub: inline portrait hero, 6 Bento cards (Experience, Featured Work, On Repeat, Bookshelf, Greater Noida Map, interactive `How I Engineer` 5-step card), and Selected Work teaser row |
 | `/work` | Full Selected Work Archive (all 8 projects framed inside neutral `#F0F0ED` mats) with `?lens=` filtering + `Copy tailored link` |
 | `/work/[slug]` | Dedicated pre-rendered case study pages for all 8 projects with verified links bar, 4-column hairline metadata table, Problem/Architecture/Highlights/What I Learned, **light-mode Mermaid v13 diagram**, and Previous/Next navigation |
 | `/experience` | Full-width timeline (`Cortexa Private Limited`, `Devs Lane`), Education, Skills Index, and `How I Engineer` workflow |

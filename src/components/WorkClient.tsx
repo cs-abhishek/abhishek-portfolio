@@ -72,7 +72,7 @@ export function WorkClient() {
         </h1>
         <p className="mt-3 text-base leading-relaxed text-[#475569]">
           Production consoles, C++17 simulation engines, hybrid cloud automation, and AI research
-          prototypes — ordered dynamically for{" "}
+          prototypes, ordered dynamically for{" "}
           <span className="font-semibold text-[#0F172A]">{currentLens.label}</span>.
         </p>
       </header>

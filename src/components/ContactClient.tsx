@@ -44,7 +44,7 @@ export function ContactClient({ hasResume }: ContactClientProps) {
           setName("");
           setEmail("");
           setMessage("");
-          await copyText(SITE_CONFIG.email, "Message sent — thanks for reaching out!");
+          await copyText(SITE_CONFIG.email, "Message sent! Thanks for reaching out.");
           return;
         }
       } catch {
@@ -170,7 +170,7 @@ export function ContactClient({ hasResume }: ContactClientProps) {
                 <p className="mt-1 text-xs text-[#64748B]">
                   {hasResume
                     ? "Ready to preview and download."
-                    : "Slot ready — drop PDF at public/resume/Abhishek_Kumar_Resume.pdf."}
+                    : "Slot ready: drop PDF at public/resume/Abhishek_Kumar_Resume.pdf."}
                 </p>
               </div>
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-violet-600">

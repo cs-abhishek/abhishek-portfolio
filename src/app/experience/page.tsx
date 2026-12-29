@@ -141,8 +141,7 @@ export default function ExperiencePage() {
                     <h3 className="text-base font-bold text-[#0F172A]">{edu.institution}</h3>
                     <p className="text-sm text-[#475569]">{edu.degree}</p>
                     <p className="mt-1 font-mono text-[11px] text-[#64748B]">
-                      {edu.location} ·{" "}
-                      <span className="font-semibold text-[#C2410C]">{edu.score}</span>
+                      {edu.location}
                     </p>
                   </div>
                 </div>

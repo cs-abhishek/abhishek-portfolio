@@ -77,7 +77,6 @@ export interface EducationItem {
   location: string;
   degree: string;
   period: string;
-  score: string;
   coursework?: string[];
 }
 
@@ -222,7 +221,7 @@ export const ENGINEERING_STEPS: EngineeringStep[] = [
     label: "Build",
     title: "Ship tight, readable slices",
     description:
-      "Implement typed, minimal components and deterministic engines in focused iterations — whether Next.js App Router, FastAPI, or C++17.",
+      "Implement typed, minimal components and deterministic engines in focused iterations, whether Next.js App Router, FastAPI, or C++17.",
     artifacts: "TypeScript · C++17 / Python · Clean PR commits",
   },
   {
@@ -585,7 +584,7 @@ export const PROJECTS: ProjectItem[] = [
       "Razorpay",
     ],
     links: [],
-    repoNote: "Active commercial build — architecture case study documented here.",
+    repoNote: "Active commercial build. Architecture case study documented here.",
     mermaid: `flowchart LR
   CUST["Customer Storefront\\nNext.js + Zustand"] -->|Checkout| RZP["Razorpay Gateway"]
   CUST -->|Orders| DB[("MongoDB")]
@@ -751,7 +750,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     stack: ["Next.js", "TypeScript", "Firebase Auth", "Tailwind CSS"],
     links: [],
-    repoNote: "Active build — architecture & product flow documented here.",
+    repoNote: "Active build. Architecture & product flow documented here.",
     mermaid: `flowchart LR
   USER["Client / Freelancer"] --> APP["Next.js App Router\\nTypeScript + Tailwind"]
   APP --> AUTH["Firebase Auth"]
@@ -808,7 +807,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     id: "cortexa",
     company: "Cortexa Private Limited",
     location: "Sector 63, Noida, UP",
-    role: "Software Developer Intern (Full-Time) — Frontend & Enterprise Web Architecture",
+    role: "Software Developer Intern (Full-Time), Frontend & Enterprise Web Architecture",
     duration: "Aug 1, 2026 – Nov 29, 2026",
     shortYear: "2026",
     mode: "On-site · Full-Time",
@@ -976,7 +975,6 @@ export const EDUCATION: EducationItem[] = [
     location: "Greater Noida, UP",
     degree: "B.Tech in Computer Science & Engineering",
     period: "2023 – 2027",
-    score: "CGPA: 7.3 / 10.0",
     coursework: [
       "Operating Systems (Linux & Windows)",
       "Computer Networks",
@@ -991,20 +989,18 @@ export const EDUCATION: EducationItem[] = [
     location: "Motihari",
     degree: "Class XII · CBSE",
     period: "2021",
-    score: "72%",
   },
   {
     institution: "St. Xavier's Higher Secondary School",
     location: "Bettiah",
     degree: "Class X · CBSE",
     period: "2019",
-    score: "79%",
   },
 ];
 
 export const ACHIEVEMENTS: AchievementItem[] = [
   {
-    title: "1st Place — 6th Technovation Hackathon",
+    title: "1st Place, 6th Technovation Hackathon",
     detail: "Sharda University",
     date: "Jan 2025",
     category: "Hackathon",
@@ -1052,24 +1048,24 @@ export const ACHIEVEMENTS: AchievementItem[] = [
 export const PHOTOGRAPHY_SLOTS: PhotoSlotItem[] = [
   {
     id: "photo-1",
-    title: "Lunar Terminator Study",
-    meta: "Canon EOS 1300D · 55–250mm · RAW",
+    title: "Monochrome Full Moon",
+    meta: "Canon EOS 1300D · 55-250mm · RAW",
     image: "/images/photo-lunar-1.jpg",
-    note: "Drop export at public/images/photo-lunar-1.jpg",
+    note: "Graded in Adobe Lightroom",
   },
   {
     id: "photo-2",
-    title: "Waxing Crescent & Cloud Layer",
+    title: "Golden Full Moon",
     meta: "Canon EOS 1300D · 250mm · Low-Light",
     image: "/images/photo-lunar-2.jpg",
-    note: "Drop export at public/images/photo-lunar-2.jpg",
+    note: "Graded in Adobe Lightroom",
   },
   {
     id: "photo-3",
-    title: "Night Sky Optics",
-    meta: "Canon EOS 1300D · 50mm · Long Exposure",
+    title: "Lunar Terminator Craters",
+    meta: "Canon EOS 1300D · 250mm · High Contrast",
     image: "/images/photo-lunar-3.jpg",
-    note: "Drop export at public/images/photo-lunar-3.jpg",
+    note: "Graded in Adobe Lightroom",
   },
 ];
 
