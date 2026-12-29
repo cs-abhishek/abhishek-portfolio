@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
-  Code2,
+  Compass,
   Copy,
   ExternalLink,
   FileText,
@@ -20,18 +21,13 @@ import {
   NAV_ITEMS,
   PROJECTS,
   SITE_CONFIG,
-  type LensId,
-  type ProjectItem,
 } from "@/data/portfolio";
 
 interface CommandPaletteProps {
   open: boolean;
   onClose: () => void;
-  onSelectLens: (lens: LensId) => void;
-  onOpenProject: (project: ProjectItem) => void;
   onCopy: (text: string, label: string) => void;
   onOpenResume: () => void;
-  activeLens: LensId;
 }
 
 interface CommandItem {
@@ -46,12 +42,10 @@ interface CommandItem {
 export function CommandPalette({
   open,
   onClose,
-  onSelectLens,
-  onOpenProject,
   onCopy,
   onOpenResume,
-  activeLens,
 }: CommandPaletteProps) {
+  const router = useRouter();
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -59,30 +53,29 @@ export function CommandPalette({
   const commands = useMemo<CommandItem[]>(() => {
     const items: CommandItem[] = [];
 
-    LENS_OPTIONS.forEach((lens) => {
+    NAV_ITEMS.forEach((nav) => {
       items.push({
-        id: `lens-${lens.id}`,
-        group: "Switch Recruiter Lens",
-        label: lens.label,
-        meta: activeLens === lens.id ? "Active" : `?lens=${lens.id}`,
-        icon: "lens",
+        id: `nav-${nav.href}`,
+        group: "Pages",
+        label: nav.label,
+        meta: nav.href,
+        icon: "nav",
         action: () => {
-          onSelectLens(lens.id);
+          router.push(nav.href);
           onClose();
         },
       });
     });
 
-    NAV_ITEMS.forEach((nav) => {
+    LENS_OPTIONS.forEach((lens) => {
       items.push({
-        id: `nav-${nav.href}`,
-        group: "Jump to Section",
-        label: nav.label,
-        meta: nav.href,
-        icon: "nav",
+        id: `lens-${lens.id}`,
+        group: "Role Lenses",
+        label: `Work — ${lens.label}`,
+        meta: lens.id === "all" ? "/work" : `/work?lens=${lens.id}`,
+        icon: "lens",
         action: () => {
-          const el = document.querySelector(nav.href);
-          if (el) el.scrollIntoView({ behavior: "smooth" });
+          router.push(lens.id === "all" ? "/work" : `/work?lens=${lens.id}`);
           onClose();
         },
       });
@@ -91,12 +84,12 @@ export function CommandPalette({
     PROJECTS.forEach((proj) => {
       items.push({
         id: `proj-${proj.id}`,
-        group: "Open Project Case Study",
+        group: "Case Studies",
         label: proj.title,
         meta: proj.status,
         icon: "project",
         action: () => {
-          onOpenProject(proj);
+          router.push(`/work/${proj.id}`);
           onClose();
         },
       });
@@ -161,7 +154,7 @@ export function CommandPalette({
     );
 
     return items;
-  }, [activeLens, onClose, onCopy, onOpenProject, onOpenResume, onSelectLens]);
+  }, [onClose, onCopy, onOpenResume, router]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -178,6 +171,7 @@ export function CommandPalette({
     setActiveIndex(0);
   }, [query, open]);
 
+  // Split reset/focus effect from keyboard listener so typing never clears query
   useEffect(() => {
     if (!open) return;
     setQuery("");
@@ -208,21 +202,21 @@ export function CommandPalette({
   }, [activeIndex, filtered, onClose, open]);
 
   const renderIcon = (icon: CommandItem["icon"], id: string) => {
-    if (id === "act-email") return <Mail className="h-4 w-4 text-cyan-300" />;
-    if (id === "act-phone") return <Phone className="h-4 w-4 text-emerald-300" />;
+    if (id === "act-email") return <Mail className="h-4 w-4 text-[#4B5563]" />;
+    if (id === "act-phone") return <Phone className="h-4 w-4 text-[#4B5563]" />;
     switch (icon) {
       case "lens":
-        return <Sparkles className="h-4 w-4 text-indigo-300" />;
+        return <Sparkles className="h-4 w-4 text-[#F26419]" />;
       case "project":
-        return <Layers className="h-4 w-4 text-cyan-300" />;
+        return <Layers className="h-4 w-4 text-[#111111]" />;
       case "copy":
-        return <Copy className="h-4 w-4 text-emerald-300" />;
+        return <Copy className="h-4 w-4 text-[#4B5563]" />;
       case "resume":
-        return <FileText className="h-4 w-4 text-cyan-300" />;
+        return <FileText className="h-4 w-4 text-[#111111]" />;
       case "link":
-        return <ExternalLink className="h-4 w-4 text-slate-300" />;
+        return <ExternalLink className="h-4 w-4 text-[#71717A]" />;
       default:
-        return <Code2 className="h-4 w-4 text-slate-300" />;
+        return <Compass className="h-4 w-4 text-[#4B5563]" />;
     }
   };
 
@@ -233,48 +227,48 @@ export function CommandPalette({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.16 }}
-          className="fixed inset-0 z-[100] flex items-start justify-center bg-black/70 px-4 pt-[10vh] backdrop-blur-md"
+          transition={{ duration: 0.14 }}
+          className="fixed inset-0 z-[100] flex items-start justify-center bg-[#111111]/25 px-4 pt-[11vh] backdrop-blur-sm"
           onClick={onClose}
           role="dialog"
           aria-modal="true"
           aria-label="Command palette"
         >
           <motion.div
-            initial={{ opacity: 0, y: -16, scale: 0.97 }}
+            initial={{ opacity: 0, y: -12, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.97 }}
-            transition={{ type: "spring", stiffness: 360, damping: 28 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ type: "spring", stiffness: 400, damping: 32 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/15 bg-[#090D1A]/92 shadow-[0_32px_90px_-12px_rgba(0,0,0,0.9),0_0_50px_rgba(56,189,248,0.12)] backdrop-blur-2xl"
+            className="w-full max-w-xl overflow-hidden rounded-3xl border border-[#E5E5E0] bg-white/95 shadow-[0_24px_80px_rgba(17,17,17,0.16)] backdrop-blur-xl"
           >
             {/* Input row */}
-            <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3.5">
-              <Search className="h-4 w-4 shrink-0 text-cyan-300" />
+            <div className="flex items-center gap-3 border-b border-[#E9E9E6] px-5 py-4">
+              <Search className="h-4 w-4 shrink-0 text-[#71717A]" />
               <input
                 ref={inputRef}
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Jump to project, switch lens, copy contact, open resume…"
-                className="w-full bg-transparent text-sm text-[#F1F5F9] placeholder:text-slate-500 focus:outline-none"
+                placeholder="Search pages, case studies, lenses, or actions…"
+                className="w-full bg-transparent text-sm text-[#111111] placeholder:text-[#9A9AA0] focus:outline-none"
                 aria-label="Search commands"
               />
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close command palette"
-                className="rounded-lg border border-white/10 p-1 text-slate-400 transition-colors hover:bg-white/10 hover:text-white"
+                className="rounded-lg border border-[#E9E9E6] p-1 text-[#71717A] transition-colors hover:bg-[#F7F7F5] hover:text-[#111111]"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
             </div>
 
             {/* Results */}
-            <div className="max-h-[55vh] overflow-y-auto p-2">
+            <div className="max-h-[54vh] overflow-y-auto p-2">
               {filtered.length === 0 ? (
-                <div className="py-10 text-center text-sm text-slate-400">
-                  No matching commands for &ldquo;{query}&rdquo;.
+                <div className="py-10 text-center text-sm text-[#71717A]">
+                  No results for &ldquo;{query}&rdquo;.
                 </div>
               ) : (
                 filtered.map((item, idx) => {
@@ -283,7 +277,7 @@ export function CommandPalette({
                   return (
                     <div key={item.id}>
                       {showGroup && (
-                        <div className="px-3 pb-1 pt-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
+                        <div className="px-3 pb-1 pt-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#9A9AA0]">
                           {item.group}
                         </div>
                       )}
@@ -291,21 +285,21 @@ export function CommandPalette({
                         type="button"
                         onMouseEnter={() => setActiveIndex(idx)}
                         onClick={item.action}
-                        className={`flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors ${
+                        className={`flex w-full items-center justify-between gap-3 rounded-2xl px-3 py-2.5 text-left transition-colors ${
                           active
-                            ? "bg-cyan-500/14 text-[#F1F5F9] ring-1 ring-cyan-400/30"
-                            : "text-slate-300 hover:bg-white/5"
+                            ? "bg-[#F4F4F2] text-[#111111]"
+                            : "text-[#4B5563] hover:bg-[#F7F7F5]"
                         }`}
                       >
                         <span className="flex min-w-0 items-center gap-3">
-                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04]">
+                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl border border-[#E9E9E6] bg-white">
                             {renderIcon(item.icon, item.id)}
                           </span>
                           <span className="truncate text-sm font-medium">{item.label}</span>
                         </span>
-                        <span className="flex shrink-0 items-center gap-2 font-mono text-[11px] text-slate-400">
+                        <span className="flex shrink-0 items-center gap-2 font-mono text-[11px] text-[#71717A]">
                           <span className="hidden sm:inline">{item.meta}</span>
-                          {active && <ArrowRight className="h-3.5 w-3.5 text-cyan-300" />}
+                          {active && <ArrowRight className="h-3.5 w-3.5 text-[#F26419]" />}
                         </span>
                       </button>
                     </div>
@@ -314,10 +308,10 @@ export function CommandPalette({
               )}
             </div>
 
-            {/* Footer hint */}
-            <div className="flex items-center justify-between border-t border-white/10 bg-white/[0.02] px-4 py-2 font-mono text-[10px] text-slate-500">
-              <span>↑↓ Navigate · ↵ Execute · ESC Close</span>
-              <span className="text-cyan-400/80">AK // QUICK LAUNCH</span>
+            {/* Footer */}
+            <div className="flex items-center justify-between border-t border-[#E9E9E6] bg-[#F7F7F5] px-5 py-2.5 font-mono text-[10px] text-[#71717A]">
+              <span>↑↓ Navigate · ↵ Open · ESC Close</span>
+              <span className="font-medium text-[#111111]">Abhishek Kumar</span>
             </div>
           </motion.div>
         </motion.div>

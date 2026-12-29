@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Abhishek Kumar — Software, Systems & Cloud Engineer";
+export const alt = "Abhishek Kumar — Software Engineer";
 export const size = {
   width: 1200,
   height: 630,
@@ -17,13 +17,10 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background:
-            "radial-gradient(circle at 82% 28%, rgba(129, 140, 248, 0.30) 0%, rgba(56, 189, 248, 0.14) 28%, rgba(4, 5, 10, 1) 66%)",
-          backgroundColor: "#04050A",
+          backgroundColor: "#F7F7F5",
           padding: "64px 72px",
-          color: "#F1F5F9",
+          color: "#111111",
           fontFamily: "sans-serif",
-          position: "relative",
         }}
       >
         <div
@@ -34,68 +31,73 @@ export default function OpenGraphImage() {
             width: "100%",
           }}
         >
+          <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+            <div
+              style={{
+                width: "44px",
+                height: "44px",
+                borderRadius: "12px",
+                backgroundColor: "#111111",
+                color: "#FFFFFF",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontSize: "20px",
+                fontWeight: 700,
+              }}
+            >
+              AK
+            </div>
+            <div style={{ fontSize: "22px", color: "#4B5563", fontWeight: 500 }}>
+              ak2952001@gmail.com
+            </div>
+          </div>
+
           <div
             style={{
               display: "flex",
               alignItems: "center",
-              gap: "12px",
-              fontSize: "20px",
-              letterSpacing: "0.18em",
-              color: "#38BDF8",
-              fontWeight: 700,
+              gap: "10px",
+              padding: "10px 20px",
+              borderRadius: "9999px",
+              border: "1px solid #E9E9E6",
+              backgroundColor: "#FFFFFF",
+              fontSize: "18px",
+              color: "#111111",
             }}
           >
             <div
               style={{
-                width: "12px",
-                height: "12px",
+                width: "10px",
+                height: "10px",
                 borderRadius: "9999px",
-                background: "#34D399",
+                backgroundColor: "#16A34A",
               }}
             />
-            AK // DEV
-          </div>
-          <div
-            style={{
-              display: "flex",
-              padding: "10px 20px",
-              borderRadius: "9999px",
-              border: "1px solid rgba(52, 211, 153, 0.35)",
-              background: "rgba(15, 20, 35, 0.65)",
-              fontSize: "18px",
-              color: "#34D399",
-            }}
-          >
-            Open to 2027 Internships &amp; Full-Time Roles
+            Open to 2027 roles
           </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "18px", maxWidth: "820px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "16px", maxWidth: "920px" }}>
           <div
             style={{
-              fontSize: "76px",
+              fontSize: "74px",
               fontWeight: 700,
-              lineHeight: 1.05,
-              letterSpacing: "-0.03em",
+              lineHeight: 1.06,
+              letterSpacing: "-0.035em",
               display: "flex",
               flexDirection: "column",
             }}
           >
-            <span>Abhishek Kumar</span>
-            <span
-              style={{
-                color: "#38BDF8",
-                fontSize: "42px",
-                fontWeight: 600,
-                marginTop: "10px",
-              }}
-            >
-              Software · Systems/C++ · Hybrid Cloud · AI
+            <span>Hi, I&apos;m Abhishek!</span>
+            <span style={{ display: "flex", gap: "16px" }}>
+              <span style={{ color: "#9A9AA0", fontWeight: 500 }}>I&apos;m a</span>
+              <span>Software Engineer</span>
             </span>
+            <span style={{ color: "#F26419" }}>building systems &amp; cloud.</span>
           </div>
-          <div style={{ fontSize: "24px", color: "#94A3B8", lineHeight: 1.4 }}>
-            B.Tech CSE, Galgotias University (2023–2027) · NetDiag-Sim (512-Node C++17) ·
-            HybridBridge (AWS VPC &amp; K8s) · ARC Prize 2026 Research
+          <div style={{ fontSize: "24px", color: "#4B5563", lineHeight: 1.4, marginTop: "8px" }}>
+            B.Tech CSE · Galgotias University · React/Next.js · C++17 · AWS · AI Research
           </div>
         </div>
 
@@ -104,15 +106,14 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(255, 255, 255, 0.12)",
+            borderTop: "1px solid #E5E5E0",
             paddingTop: "24px",
             fontSize: "20px",
-            color: "#94A3B8",
+            color: "#71717A",
           }}
         >
-          <span>github.com/cs-abhishek</span>
-          <span>linkedin.com/in/csabhii</span>
-          <span style={{ color: "#38BDF8" }}>?lens=fullstack · cloud · systems · ai</span>
+          <span>abhishek-portfolio-five-lac.vercel.app</span>
+          <span>github.com/cs-abhishek · linkedin.com/in/csabhii</span>
         </div>
       </div>
     ),
