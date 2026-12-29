@@ -116,7 +116,7 @@ export const SITE_CONFIG = {
   portraitPath: "/images/portrait.jpg",
   resumePath: "/resume/Abhishek_Kumar_Resume.pdf",
   formspreeEndpoint: process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT || "",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://abhishek-portfolio-cs-abhishek.vercel.app",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://abhishek-portfolio-five-lac.vercel.app",
 };
 
 export const LENS_OPTIONS: LensConfig[] = [

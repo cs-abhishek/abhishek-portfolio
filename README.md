@@ -2,18 +2,19 @@
 
 Futuristic, glassmorphic personal developer portfolio engineered for **Abhishek Kumar** (B.Tech CSE, Galgotias University, 2023–2027) as the primary resume link across Full-Stack, Backend, Systems/C++, Cloud/DevOps/Infra, Cybersecurity, and AI/ML applications.
 
-> **Links will be updated with the live Vercel production URL after deployment.**
+> **Live Production:** [abhishek-portfolio-five-lac.vercel.app](https://abhishek-portfolio-five-lac.vercel.app)  
+> **GitHub Repository:** [github.com/cs-abhishek/abhishek-portfolio](https://github.com/cs-abhishek/abhishek-portfolio)
 
 ## Highlights
 
 - **Obsidian Glassmorphic Design System** — Animated aurora mesh, procedural perspective/dot grid, subtle film grain, pointer-reactive spotlight border illumination, and `Space Grotesk` / `Inter` / `JetBrains Mono` (`tabular-nums`) typography.
 - **Interactive 3D Holographic Constellation Orb** — Lightweight 60fps Canvas2D Fibonacci sphere lattice with orbiting cyan/indigo/emerald satellites, pointer tilt parallax, DPR scaling, and `prefers-reduced-motion` static fallback.
 - **Dynamic Recruiter Lens (`?lens=`)** — Share role-tailored links directly on resumes:
-  - Default (All Disciplines): `/`
-  - Full-Stack / SDE: `/?lens=fullstack`
-  - Cloud / DevOps / Infra: `/?lens=cloud`
-  - Systems / C++ / Core CS: `/?lens=systems`
-  - AI / ML / Research: `/?lens=ai`
+  - Default (All Disciplines): `https://abhishek-portfolio-five-lac.vercel.app/`
+  - Full-Stack / SDE: `https://abhishek-portfolio-five-lac.vercel.app/?lens=fullstack`
+  - Cloud / DevOps / Infra: `https://abhishek-portfolio-five-lac.vercel.app/?lens=cloud`
+  - Systems / C++ / Core CS: `https://abhishek-portfolio-five-lac.vercel.app/?lens=systems`
+  - AI / ML / Research: `https://abhishek-portfolio-five-lac.vercel.app/?lens=ai`
 - **Command Palette (`Ctrl+K` / `Cmd+K`)** — Raycast-style quick launcher to jump to sections, switch role lens, open project case studies, copy contact info, open GitHub/LinkedIn, or preview the resume.
 - **Flagship Case Study Drawer** — Full-height frosted-glass drawer featuring problem/solution breakdowns, verified metrics, stack tags, live links, and **dark-mode Mermaid architecture diagrams**.
 - **Zero-404 Asset Slots** — Server-side existence checks cleanly render tasteful fallbacks until your personal portrait, resume PDF, and RAW lunar exports are dropped in.
