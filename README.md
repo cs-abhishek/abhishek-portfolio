@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Abhishek Kumar — Developer Portfolio (`AK // DEV`)
 
-## Getting Started
+Futuristic, glassmorphic personal developer portfolio engineered for **Abhishek Kumar** (B.Tech CSE, Galgotias University, 2023–2027) as the primary resume link across Full-Stack, Backend, Systems/C++, Cloud/DevOps/Infra, Cybersecurity, and AI/ML applications.
 
-First, run the development server:
+> **Links will be updated with the live Vercel production URL after deployment.**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Highlights
+
+- **Obsidian Glassmorphic Design System** — Animated aurora mesh, procedural perspective/dot grid, subtle film grain, pointer-reactive spotlight border illumination, and `Space Grotesk` / `Inter` / `JetBrains Mono` (`tabular-nums`) typography.
+- **Interactive 3D Holographic Constellation Orb** — Lightweight 60fps Canvas2D Fibonacci sphere lattice with orbiting cyan/indigo/emerald satellites, pointer tilt parallax, DPR scaling, and `prefers-reduced-motion` static fallback.
+- **Dynamic Recruiter Lens (`?lens=`)** — Share role-tailored links directly on resumes:
+  - Default (All Disciplines): `/`
+  - Full-Stack / SDE: `/?lens=fullstack`
+  - Cloud / DevOps / Infra: `/?lens=cloud`
+  - Systems / C++ / Core CS: `/?lens=systems`
+  - AI / ML / Research: `/?lens=ai`
+- **Command Palette (`Ctrl+K` / `Cmd+K`)** — Raycast-style quick launcher to jump to sections, switch role lens, open project case studies, copy contact info, open GitHub/LinkedIn, or preview the resume.
+- **Flagship Case Study Drawer** — Full-height frosted-glass drawer featuring problem/solution breakdowns, verified metrics, stack tags, live links, and **dark-mode Mermaid architecture diagrams**.
+- **Zero-404 Asset Slots** — Server-side existence checks cleanly render tasteful fallbacks until your personal portrait, resume PDF, and RAW lunar exports are dropped in.
+- **Live GitHub Telemetry** — Fetches `https://api.github.com/users/cs-abhishek` with graceful static fallback.
+- **Dynamic OpenGraph Image** — Auto-generated `1200×630` preview at `/opengraph-image` for LinkedIn and WhatsApp shares.
+
+## Single Source of Truth
+
+Edit all personal info, metrics, projects, experience, skills, research, education, and links inside:
+
+```
+src/data/portfolio.ts
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Optional Asset Replacement Paths
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Drop your files into the exact paths below — the site detects them automatically on build/request with zero code changes:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Asset | Exact Path | Notes |
+| --- | --- | --- |
+| Portrait photo | `public/images/portrait.jpg` | Replaces the rotating holographic `AK` monogram fallback |
+| Resume PDF | `public/resume/Abhishek_Kumar_Resume.pdf` | Enables live PDF preview & download inside the Resume Modal |
+| Lunar photo 1 | `public/images/photo-lunar-1.jpg` | Canon EOS 1300D Lightroom export slot 1 |
+| Lunar photo 2 | `public/images/photo-lunar-2.jpg` | Canon EOS 1300D Lightroom export slot 2 |
+| Lunar photo 3 | `public/images/photo-lunar-3.jpg` | Canon EOS 1300D Lightroom export slot 3 |
 
-## Learn More
+## Optional Environment Variables
 
-To learn more about Next.js, take a look at the following resources:
+| Variable | Description |
+| --- | --- |
+| `NEXT_PUBLIC_FORMSPREE_ENDPOINT` | Optional Formspree endpoint for direct contact form submission (defaults to clean `mailto:` fallback) |
+| `NEXT_PUBLIC_SITE_URL` | Canonical production URL for OpenGraph metadata |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Local Development
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm install
+npm run dev
+```
 
-## Deploy on Vercel
+Verify types and production build:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npx tsc --noEmit
+npm run build
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Tech Stack
+
+Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Framer Motion · Lucide React · Mermaid v13 · Canvas2D

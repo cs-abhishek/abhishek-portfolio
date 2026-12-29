@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Vrikshup glassmorphic botanical terrarium artwork">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#0E2E2B" stop-opacity="0.85"/>
+      <stop offset="42%" stop-color="#0A1426" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#04050A"/>
+    </radialGradient>
+    <radialGradient id="emeraldOrb" cx="50%" cy="46%" r="36%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.48"/>
+      <stop offset="45%" stop-color="#38BDF8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#04050A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glassLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#0F172A" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="glassRight" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#0D1424" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="glassTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F1F5F9" stop-opacity="0.26"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="leafMain" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="55%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="leafTeal" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="60%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#A7F3D0"/>
+    </linearGradient>
+    <linearGradient id="stem" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="50%" stop-color="#34D399" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#6EE7B7"/>
+    </linearGradient>
+    <filter id="glowSoft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glowStrong" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="24" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Deep obsidian base -->
+  <rect width="1280" height="720" fill="url(#bgGlow)"/>
+  <ellipse cx="640" cy="360" rx="520" ry="280" fill="url(#emeraldOrb)"/>
+
+  <!-- Perspective obsidian floor grid -->
+  <g stroke="rgba(148,163,184,0.14)" stroke-width="1">
+    <line x1="0" y1="540" x2="1280" y2="540"/>
+    <line x1="0" y1="585" x2="1280" y2="585"/>
+    <line x1="0" y1="640" x2="1280" y2="640"/>
+    <line x1="0" y1="705" x2="1280" y2="705"/>
+    <line x1="640" y1="450" x2="80" y2="720"/>
+    <line x1="640" y1="450" x2="290" y2="720"/>
+    <line x1="640" y1="450" x2="480" y2="720"/>
+    <line x1="640" y1="450" x2="640" y2="720"/>
+    <line x1="640" y1="450" x2="800" y2="720"/>
+    <line x1="640" y1="450" x2="990" y2="720"/>
+    <line x1="640" y1="450" x2="1200" y2="720"/>
+  </g>
+
+  <!-- Soft floor reflection under cube -->
+  <ellipse cx="640" cy="565" rx="220" ry="38" fill="#34D399" opacity="0.16" filter="url(#glowStrong)"/>
+  <ellipse cx="640" cy="565" rx="135" ry="20" fill="#38BDF8" opacity="0.22" filter="url(#glowSoft)"/>
+
+  <!-- Outer holographic orbit rings -->
+  <ellipse cx="640" cy="365" rx="345" ry="102" fill="none" stroke="rgba(56,189,248,0.28)" stroke-width="1.5" transform="rotate(-11 640 365)"/>
+  <ellipse cx="640" cy="365" rx="300" ry="86" fill="none" stroke="rgba(129,140,248,0.26)" stroke-width="1.2" transform="rotate(9 640 365)"/>
+
+  <!-- Back glass cube edges -->
+  <g stroke="rgba(148,163,184,0.26)" stroke-width="1.5" fill="none">
+    <line x1="640" y1="125" x2="640" y2="395"/>
+    <line x1="640" y1="395" x2="450" y2="495"/>
+    <line x1="640" y1="395" x2="830" y2="495"/>
+  </g>
+
+  <!-- Pedestal disc inside cube -->
+  <ellipse cx="640" cy="458" rx="112" ry="36" fill="rgba(15,23,42,0.85)" stroke="rgba(52,211,153,0.45)" stroke-width="1.5"/>
+  <ellipse cx="640" cy="452" rx="92" ry="28" fill="rgba(52,211,153,0.12)" stroke="rgba(56,189,248,0.3)" stroke-width="1"/>
+
+  <!-- Sculpted glass bonsai botanical core -->
+  <g filter="url(#glowSoft)">
+    <!-- Trunk & branches -->
+    <path d="M640 452 C638 418 625 390 634 352 C642 318 662 292 648 258" fill="none" stroke="url(#stem)" stroke-width="8" stroke-linecap="round"/>
+    <path d="M632 375 C598 358 572 336 560 308" fill="none" stroke="url(#stem)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M642 342 C682 325 712 308 726 282" fill="none" stroke="url(#stem)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M638 300 C612 282 595 262 592 238" fill="none" stroke="url(#stem)" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Stylized crystalline leaves -->
+    <path d="M648 258 C610 232 612 192 652 178 C674 206 672 238 648 258 Z" fill="url(#leafMain)" opacity="0.95"/>
+    <path d="M648 258 C676 232 712 228 730 250 C705 272 674 274 648 258 Z" fill="url(#leafTeal)" opacity="0.9"/>
+    <path d="M560 308 C524 295 510 264 534 244 C562 256 576 282 560 308 Z" fill="url(#leafTeal)" opacity="0.92"/>
+    <path d="M560 308 C578 278 606 270 622 288 C608 312 582 320 560 308 Z" fill="url(#leafMain)" opacity="0.86"/>
+    <path d="M726 282 C758 265 766 232 742 214 C716 230 708 258 726 282 Z" fill="url(#leafMain)" opacity="0.92"/>
+    <path d="M726 282 C704 252 678 248 666 268 C678 292 702 298 726 282 Z" fill="url(#leafTeal)" opacity="0.82"/>
+    <path d="M592 238 C568 214 574 184 598 176 C616 196 614 222 592 238 Z" fill="url(#leafMain)" opacity="0.88"/>
+    <path d="M640 442 C618 424 596 424 584 438 C600 450 620 452 640 442 Z" fill="url(#leafMain)" opacity="0.68"/>
+    <path d="M640 442 C664 424 686 424 698 438 C680 450 660 452 640 442 Z" fill="url(#leafTeal)" opacity="0.68"/>
+  </g>
+
+  <!-- Floating translucent glass cube faces -->
+  <polygon points="640,125 830,225 640,325 450,225" fill="url(#glassTop)" stroke="rgba(241,245,249,0.52)" stroke-width="1.6"/>
+  <polygon points="450,225 640,325 640,545 450,445" fill="url(#glassLeft)" stroke="rgba(56,189,248,0.58)" stroke-width="1.6"/>
+  <polygon points="830,225 640,325 640,545 830,445" fill="url(#glassRight)" stroke="rgba(167,139,250,0.52)" stroke-width="1.6"/>
+
+  <!-- Glass edge specular highlights -->
+  <line x1="640" y1="325" x2="640" y2="545" stroke="#A5F3FC" stroke-width="2" opacity="0.85"/>
+  <line x1="450" y1="225" x2="640" y2="325" stroke="#E0F2FE" stroke-width="2" opacity="0.72"/>
+  <line x1="830" y1="225" x2="640" y2="325" stroke="#DDD6FE" stroke-width="1.8" opacity="0.68"/>
+
+  <!-- Subtle orbiting data nodes -->
+  <g filter="url(#glowSoft)">
+    <circle cx="315" cy="402" r="6" fill="#38BDF8"/>
+    <circle cx="965" cy="318" r="5" fill="#A78BFA"/>
+    <circle cx="430" cy="296" r="4" fill="#34D399"/>
+    <circle cx="852" cy="420" r="4.5" fill="#34D399"/>
+    <circle cx="515" cy="185" r="3" fill="#F1F5F9"/>
+    <circle cx="765" cy="175" r="3.5" fill="#38BDF8"/>
+  </g>
+</svg>
