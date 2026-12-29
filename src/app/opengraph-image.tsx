@@ -33,24 +33,21 @@ export default function OpenGraphImage() {
             width: "100%",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
             <div
               style={{
-                width: "46px",
-                height: "46px",
-                borderRadius: "14px",
-                background: "linear-gradient(135deg, #0F172A 0%, #F26419 135%)",
-                color: "#FFFFFF",
                 display: "flex",
                 alignItems: "center",
-                justifyContent: "center",
-                fontSize: "20px",
-                fontWeight: 700,
+                fontSize: "28px",
+                fontWeight: 800,
+                letterSpacing: "-0.035em",
+                color: "#0F172A",
               }}
             >
-              AK
+              <span>CS-</span>
+              <span style={{ color: "#F26419" }}>Abhi</span>
             </div>
-            <div style={{ fontSize: "22px", color: "#475569", fontWeight: 600 }}>
+            <div style={{ fontSize: "20px", color: "#64748B", fontWeight: 500 }}>
               ak2952001@gmail.com
             </div>
           </div>
@@ -97,7 +94,7 @@ export default function OpenGraphImage() {
               <span style={{ color: "#94A3B8", fontWeight: 500 }}>I&apos;m a</span>
               <span>Software Engineer</span>
             </span>
-            <span style={{ color: "#F26419" }}>building systems &amp; cloud.</span>
+            <span style={{ color: "#F26419" }}>building software that scales.</span>
           </div>
           <div style={{ fontSize: "24px", color: "#475569", lineHeight: 1.4, marginTop: "8px" }}>
             512-Node C++17 Engine · Hybrid AWS &amp; K8s · Enterprise Next.js · ARC Prize 2026

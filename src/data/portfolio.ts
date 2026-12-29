@@ -153,9 +153,9 @@ export const LENS_OPTIONS: LensConfig[] = [
     label: "All Disciplines",
     shortLabel: "All",
     heroRole: "Software Engineer",
-    heroAccent: "systems & cloud.",
+    heroAccent: "software that scales.",
     heroSubpitch:
-      "B.Tech CSE senior at Galgotias University shipping React/Next.js products, C++17 engines, and hybrid AWS infrastructure.",
+      "B.Tech CSE senior at Galgotias University building full-stack products, reliable backend systems, cloud infrastructure, and applied AI.",
     highlightedSkillIds: ["frontend", "backend", "systems", "cloud", "ai"],
   },
   {

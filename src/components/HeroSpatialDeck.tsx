@@ -98,6 +98,405 @@ const DECK_MODES: ModeSpec[] = [
   },
 ];
 
+function drawSystemsGraph(
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  t: number,
+  prefersReduced: boolean
+) {
+  // 3-tier Core -> Aggregation -> Edge network topology
+  const core = [
+    { x: 0.36, y: 0.22 },
+    { x: 0.64, y: 0.22 },
+  ];
+  const agg = [
+    { x: 0.22, y: 0.52 },
+    { x: 0.5, y: 0.48 },
+    { x: 0.78, y: 0.52 },
+  ];
+  const edge = [
+    { x: 0.12, y: 0.8 },
+    { x: 0.28, y: 0.82 },
+    { x: 0.43, y: 0.79 },
+    { x: 0.57, y: 0.79 },
+    { x: 0.72, y: 0.82 },
+    { x: 0.88, y: 0.8 },
+  ];
+
+  const links: [{ x: number; y: number }, { x: number; y: number }][] = [
+    [core[0], core[1]],
+    [core[0], agg[0]],
+    [core[0], agg[1]],
+    [core[1], agg[1]],
+    [core[1], agg[2]],
+    [agg[0], edge[0]],
+    [agg[0], edge[1]],
+    [agg[1], edge[2]],
+    [agg[1], edge[3]],
+    [agg[2], edge[4]],
+    [agg[2], edge[5]],
+  ];
+
+  // Subtle tier guide lines
+  ctx.save();
+  ctx.setLineDash([3, 5]);
+  ctx.strokeStyle = "rgba(242, 100, 25, 0.14)";
+  ctx.lineWidth = 1;
+  [0.22, 0.5, 0.8].forEach((y) => {
+    ctx.beginPath();
+    ctx.moveTo(w * 0.06, y * h);
+    ctx.lineTo(w * 0.94, y * h);
+    ctx.stroke();
+  });
+  ctx.restore();
+
+  // Links + routing packet pulses
+  links.forEach(([a, b], idx) => {
+    const x1 = a.x * w;
+    const y1 = a.y * h;
+    const x2 = b.x * w;
+    const y2 = b.y * h;
+    ctx.strokeStyle = idx === 0 ? "rgba(217, 119, 6, 0.5)" : "rgba(242, 100, 25, 0.32)";
+    ctx.lineWidth = idx === 0 ? 2 : 1.4;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+
+    if (!prefersReduced) {
+      const u = ((t * (0.45 + (idx % 3) * 0.14) + idx * 0.17) % 1 + 1) % 1;
+      const px = x1 + (x2 - x1) * u;
+      const py = y1 + (y2 - y1) * u;
+      ctx.beginPath();
+      ctx.arc(px, py, 2.8, 0, Math.PI * 2);
+      ctx.fillStyle = idx % 2 === 0 ? "#F26419" : "#D97706";
+      ctx.fill();
+    }
+  });
+
+  // Draw tier labels
+  ctx.font = "600 8px monospace";
+  ctx.fillStyle = "rgba(180, 83, 9, 0.65)";
+  ctx.fillText("CORE", 10, 0.24 * h);
+  ctx.fillText("AGG", 10, 0.52 * h);
+  ctx.fillText("EDGE", 10, 0.82 * h);
+
+  // Draw nodes
+  const drawNodes = (pts: { x: number; y: number }[], r: number, col: string) => {
+    pts.forEach((p) => {
+      const px = p.x * w;
+      const py = p.y * h;
+      ctx.beginPath();
+      ctx.arc(px, py, r * 2, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(242, 100, 25, 0.14)";
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(px, py, r, 0, Math.PI * 2);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    });
+  };
+  drawNodes(core, 7.5, "#EA580C");
+  drawNodes(agg, 6, "#F26419");
+  drawNodes(edge, 4.2, "#D97706");
+}
+
+function drawCloudGraph(
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  t: number,
+  prefersReduced: boolean
+) {
+  const lx = w * 0.21;
+  const rx = w * 0.79;
+  const cy = h * 0.5;
+
+  // On-Prem box (left)
+  ctx.fillStyle = "rgba(255,255,255,0.78)";
+  ctx.strokeStyle = "rgba(5, 150, 105, 0.45)";
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.roundRect(lx - 42, cy - 42, 84, 84, 14);
+  ctx.fill();
+  ctx.stroke();
+  for (let i = 0; i < 3; i++) {
+    ctx.fillStyle = "rgba(5, 150, 105, 0.18)";
+    ctx.beginPath();
+    ctx.roundRect(lx - 28, cy - 26 + i * 20, 56, 12, 4);
+    ctx.fill();
+    ctx.fillStyle = i === 1 && !prefersReduced ? (Math.sin(t * 4) > 0 ? "#10B981" : "#059669") : "#059669";
+    ctx.beginPath();
+    ctx.arc(lx - 18, cy - 20 + i * 20, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.font = "600 8px monospace";
+  ctx.fillStyle = "#047857";
+  ctx.textAlign = "center";
+  ctx.fillText("ON-PREM", lx, cy + 56);
+
+  // AWS VPC Cloud box (right)
+  ctx.fillStyle = "rgba(255,255,255,0.78)";
+  ctx.strokeStyle = "rgba(14, 165, 233, 0.5)";
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.roundRect(rx - 44, cy - 42, 88, 84, 14);
+  ctx.fill();
+  ctx.stroke();
+  // Mini cloud silhouette inside
+  ctx.fillStyle = "rgba(14, 165, 233, 0.18)";
+  ctx.beginPath();
+  ctx.arc(rx - 10, cy + 2, 13, 0, Math.PI * 2);
+  ctx.arc(rx + 6, cy - 6, 16, 0, Math.PI * 2);
+  ctx.arc(rx + 18, cy + 4, 11, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#0369A1";
+  ctx.fillText("AWS VPC", rx, cy + 56);
+  ctx.textAlign = "left";
+
+  // Encrypted curved dual bridge tunnel
+  const xStart = lx + 44;
+  const xEnd = rx - 46;
+  [-14, 0, 14].forEach((offset, idx) => {
+    const grad = ctx.createLinearGradient(xStart, cy, xEnd, cy);
+    grad.addColorStop(0, "rgba(5, 150, 105, 0.55)");
+    grad.addColorStop(1, "rgba(14, 165, 233, 0.55)");
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = idx === 1 ? 2.2 : 1.3;
+    ctx.beginPath();
+    ctx.moveTo(xStart, cy + offset);
+    ctx.quadraticCurveTo(w * 0.5, cy + offset * 1.4 - 6 * Math.sin(t + idx), xEnd, cy + offset);
+    ctx.stroke();
+
+    if (!prefersReduced) {
+      const dir = idx % 2 === 0 ? 1 : -1;
+      const raw = (t * (0.42 + idx * 0.08) + idx * 0.33) % 1;
+      const u = dir === 1 ? raw : 1 - raw;
+      const px = xStart + (xEnd - xStart) * u;
+      const py = cy + offset + (1 - Math.abs(u - 0.5) * 2) * (offset * 0.2 - 3 * Math.sin(t + idx));
+      ctx.beginPath();
+      ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+      ctx.fillStyle = dir === 1 ? "#059669" : "#0EA5E9";
+      ctx.fill();
+    }
+  });
+
+  // Central mTLS security shield rings
+  const ringR = 20 + (prefersReduced ? 0 : Math.sin(t * 2.2) * 2.5);
+  ctx.beginPath();
+  ctx.arc(w * 0.5, cy, ringR, 0, Math.PI * 2);
+  ctx.strokeStyle = "rgba(5, 150, 105, 0.32)";
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(w * 0.5, cy, 12, 0, Math.PI * 2);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fill();
+  ctx.strokeStyle = "#059669";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(w * 0.5, cy, 4, 0, Math.PI * 2);
+  ctx.fillStyle = "#0EA5E9";
+  ctx.fill();
+}
+
+function drawProductGraph(
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  t: number,
+  prefersReduced: boolean
+) {
+  // Smooth animated API throughput area chart + live latency bars
+  const padX = w * 0.08;
+  const chartW = w * 0.84;
+  const baseY = h * 0.66;
+  const amp = h * 0.26;
+  const points = 28;
+
+  // Baseline
+  ctx.strokeStyle = "rgba(37, 99, 235, 0.14)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(padX, baseY);
+  ctx.lineTo(padX + chartW, baseY);
+  ctx.stroke();
+
+  // Primary spline curve
+  const wave: { x: number; y: number }[] = [];
+  for (let i = 0; i <= points; i++) {
+    const f = i / points;
+    const x = padX + f * chartW;
+    const phase = prefersReduced ? 1.2 : t * 1.4;
+    const v =
+      0.5 +
+      0.24 * Math.sin(f * 6.5 - phase) +
+      0.16 * Math.cos(f * 11 + phase * 0.6) +
+      0.1 * Math.sin(f * 3.1);
+    const y = baseY - v * amp;
+    wave.push({ x, y });
+  }
+
+  // Area fill under spline
+  const areaGrad = ctx.createLinearGradient(0, baseY - amp, 0, baseY);
+  areaGrad.addColorStop(0, "rgba(37, 99, 235, 0.28)");
+  areaGrad.addColorStop(1, "rgba(6, 182, 212, 0.02)");
+  ctx.beginPath();
+  ctx.moveTo(wave[0].x, baseY);
+  wave.forEach((p) => ctx.lineTo(p.x, p.y));
+  ctx.lineTo(wave[wave.length - 1].x, baseY);
+  ctx.closePath();
+  ctx.fillStyle = areaGrad;
+  ctx.fill();
+
+  // Stroke line
+  const lineGrad = ctx.createLinearGradient(padX, 0, padX + chartW, 0);
+  lineGrad.addColorStop(0, "#2563EB");
+  lineGrad.addColorStop(1, "#06B6D4");
+  ctx.strokeStyle = lineGrad;
+  ctx.lineWidth = 2.4;
+  ctx.lineJoin = "round";
+  ctx.beginPath();
+  wave.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+  ctx.stroke();
+
+  // Live glowing cursor dot scanning along curve
+  const scanIdx = prefersReduced ? 18 : Math.floor(((t * 0.18) % 1) * (wave.length - 1));
+  const cur = wave[scanIdx];
+  ctx.beginPath();
+  ctx.moveTo(cur.x, cur.y);
+  ctx.lineTo(cur.x, baseY);
+  ctx.strokeStyle = "rgba(6, 182, 212, 0.45)";
+  ctx.setLineDash([2, 3]);
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath();
+  ctx.arc(cur.x, cur.y, 8, 0, Math.PI * 2);
+  ctx.fillStyle = "rgba(37, 99, 235, 0.18)";
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(cur.x, cur.y, 4, 0, Math.PI * 2);
+  ctx.fillStyle = "#2563EB";
+  ctx.strokeStyle = "#FFFFFF";
+  ctx.lineWidth = 1.8;
+  ctx.fill();
+  ctx.stroke();
+
+  // Mini animated bar histogram along bottom
+  const bars = 16;
+  const barW = (chartW - (bars - 1) * 4) / bars;
+  for (let i = 0; i < bars; i++) {
+    const bh = 8 + Math.abs(Math.sin((prefersReduced ? 0.6 : t * 1.1) + i * 0.55)) * 22;
+    ctx.fillStyle = i % 3 === 0 ? "rgba(6, 182, 212, 0.65)" : "rgba(37, 99, 235, 0.45)";
+    ctx.beginPath();
+    ctx.roundRect(padX + i * (barW + 4), h * 0.87 - bh, barW, bh, 3);
+    ctx.fill();
+  }
+}
+
+function drawAiGraph(
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  t: number,
+  prefersReduced: boolean
+) {
+  // ARC Prize 2026 abstract 5x5 transforming mosaic grid + semantic vector nodes
+  const cols = 5;
+  const rows = 5;
+  const cell = Math.min(w * 0.082, h * 0.145);
+  const gap = 4;
+  const gridW = cols * cell + (cols - 1) * gap;
+  const gridH = rows * cell + (rows - 1) * gap;
+  const gx = w * 0.12;
+  const gy = (h - gridH) / 2;
+
+  const palette = ["#7C3AED", "#EC4899", "#3B82F6", "#A855F7", "#F8FAFC"];
+  const stepTick = prefersReduced ? 0 : Math.floor(t * 0.9);
+
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const idx = (r * 3 + c * 5 + stepTick) % palette.length;
+      const isWhite = idx === 4;
+      ctx.fillStyle = isWhite ? "rgba(255,255,255,0.88)" : palette[idx];
+      ctx.globalAlpha = isWhite ? 0.95 : 0.78 + 0.18 * Math.sin(t * 2 + r + c);
+      ctx.beginPath();
+      ctx.roundRect(gx + c * (cell + gap), gy + r * (cell + gap), cell, cell, 4);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = "rgba(124, 58, 237, 0.2)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+  }
+
+  // Right side: iterative reasoning semantic cluster + feedback loop
+  const ox = w * 0.71;
+  const oy = h * 0.5;
+  const ringPts = 6;
+  const radius = Math.min(w, h) * 0.24;
+
+  // Dashed synthesis arrow from grid to reasoning core
+  ctx.strokeStyle = "rgba(124, 58, 237, 0.45)";
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.moveTo(gx + gridW + 8, oy);
+  ctx.lineTo(ox - radius - 8, oy);
+  ctx.stroke();
+  if (!prefersReduced) {
+    const u = (t * 0.7) % 1;
+    const px = gx + gridW + 8 + (ox - radius - 8 - (gx + gridW + 8)) * u;
+    ctx.beginPath();
+    ctx.arc(px, oy, 3, 0, Math.PI * 2);
+    ctx.fillStyle = "#EC4899";
+    ctx.fill();
+  }
+
+  // Orbiting reasoning vector nodes
+  const nodes: { x: number; y: number }[] = [];
+  for (let i = 0; i < ringPts; i++) {
+    const ang = (i / ringPts) * Math.PI * 2 + (prefersReduced ? 0.2 : t * 0.38);
+    nodes.push({ x: ox + Math.cos(ang) * radius, y: oy + Math.sin(ang) * radius });
+  }
+  ctx.strokeStyle = "rgba(124, 58, 237, 0.25)";
+  ctx.lineWidth = 1.2;
+  nodes.forEach((n, idx) => {
+    const nxt = nodes[(idx + 1) % nodes.length];
+    ctx.beginPath();
+    ctx.moveTo(ox, oy);
+    ctx.lineTo(n.x, n.y);
+    ctx.lineTo(nxt.x, nxt.y);
+    ctx.stroke();
+  });
+  nodes.forEach((n, idx) => {
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = idx % 2 === 0 ? "#7C3AED" : "#EC4899";
+    ctx.strokeStyle = "#FFFFFF";
+    ctx.lineWidth = 1.5;
+    ctx.fill();
+    ctx.stroke();
+  });
+  // Core critic hub
+  ctx.beginPath();
+  ctx.arc(ox, oy, 12, 0, Math.PI * 2);
+  ctx.fillStyle = "rgba(124, 58, 237, 0.16)";
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(ox, oy, 7, 0, Math.PI * 2);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.strokeStyle = "#7C3AED";
+  ctx.lineWidth = 2;
+  ctx.fill();
+  ctx.stroke();
+}
+
 function TelemetryCanvas({ mode }: { mode: ModeSpec }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const modeRef = useRef(mode);
@@ -128,140 +527,40 @@ function TelemetryCanvas({ mode }: { mode: ModeSpec }) {
     resize();
     window.addEventListener("resize", resize);
 
-    // Relative node layout
-    const nodeDefs = [
-      { x: 0.16, y: 0.56, r: 5 },
-      { x: 0.34, y: 0.28, r: 6 },
-      { x: 0.5, y: 0.5, r: 8.5 },
-      { x: 0.36, y: 0.76, r: 5 },
-      { x: 0.68, y: 0.3, r: 6 },
-      { x: 0.72, y: 0.72, r: 5.5 },
-      { x: 0.86, y: 0.48, r: 5 },
-    ];
-    const edges: [number, number][] = [
-      [0, 1],
-      [0, 3],
-      [0, 2],
-      [1, 2],
-      [3, 2],
-      [1, 4],
-      [2, 4],
-      [2, 5],
-      [3, 5],
-      [4, 6],
-      [5, 6],
-      [2, 6],
-    ];
-
     let rafId = 0;
     const t0 = performance.now();
 
     const draw = (now: number) => {
       const t = prefersReduced ? 1.2 : (now - t0) * 0.001;
       const m = modeRef.current;
-      const [r1, g1, b1] = m.primaryRgb;
-      const [r2, g2, b2] = m.secondaryRgb;
 
       ctx.clearRect(0, 0, w, h);
 
-      // Subtle grid lines
-      ctx.strokeStyle = "rgba(15, 23, 42, 0.045)";
+      // Subtle background grid
+      ctx.strokeStyle = "rgba(15, 23, 42, 0.04)";
       ctx.lineWidth = 1;
-      const step = 26;
-      for (let x = step; x < w; x += step) {
+      for (let x = 28; x < w; x += 28) {
         ctx.beginPath();
         ctx.moveTo(x, 0);
         ctx.lineTo(x, h);
         ctx.stroke();
       }
-      for (let y = step; y < h; y += step) {
+      for (let y = 28; y < h; y += 28) {
         ctx.beginPath();
         ctx.moveTo(0, y);
         ctx.lineTo(w, y);
         ctx.stroke();
       }
 
-      const cx = w * 0.5;
-      const cy = h * 0.5;
-
-      // Soft orbiting ellipse ring around central hub
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(-0.18 + Math.sin(t * 0.3) * 0.05);
-      ctx.beginPath();
-      ctx.ellipse(0, 0, Math.min(w, h) * 0.58, Math.min(w, h) * 0.28, 0, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(${r1}, ${g1}, ${b1}, 0.22)`;
-      ctx.lineWidth = 1.4;
-      ctx.stroke();
-
-      const satA = t * 0.75;
-      const sx = Math.cos(satA) * Math.min(w, h) * 0.58;
-      const sy = Math.sin(satA) * Math.min(w, h) * 0.28;
-      ctx.beginPath();
-      ctx.arc(sx, sy, 3.6, 0, Math.PI * 2);
-      ctx.fillStyle = `rgb(${r2}, ${g2}, ${b2})`;
-      ctx.fill();
-      ctx.restore();
-
-      const pts = nodeDefs.map((n, i) => ({
-        x: n.x * w + Math.sin(t * 0.9 + i * 1.4) * 3.5,
-        y: n.y * h + Math.cos(t * 0.8 + i * 1.1) * 3.5,
-        r: n.r,
-      }));
-
-      // Curved luminous edges & animated packet sparks
-      edges.forEach(([ai, bi], idx) => {
-        const a = pts[ai];
-        const b = pts[bi];
-        const mx = (a.x + b.x) / 2;
-        const my = (a.y + b.y) / 2 - (idx % 2 === 0 ? 12 : -12);
-
-        const grad = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
-        grad.addColorStop(0, `rgba(${r1}, ${g1}, ${b1}, 0.36)`);
-        grad.addColorStop(1, `rgba(${r2}, ${g2}, ${b2}, 0.36)`);
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = 1.4;
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.quadraticCurveTo(mx, my, b.x, b.y);
-        ctx.stroke();
-
-        // Moving packet spark along quadratic curve
-        if (!prefersReduced) {
-          const u = ((t * (0.28 + (idx % 3) * 0.08) + idx * 0.21) % 1 + 1) % 1;
-          const omt = 1 - u;
-          const px = omt * omt * a.x + 2 * omt * u * mx + u * u * b.x;
-          const py = omt * omt * a.y + 2 * omt * u * my + u * u * b.y;
-          ctx.beginPath();
-          ctx.arc(px, py, 2.8, 0, Math.PI * 2);
-          ctx.fillStyle = idx % 2 === 0 ? `rgb(${r1},${g1},${b1})` : `rgb(${r2},${g2},${b2})`;
-          ctx.fill();
-        }
-      });
-
-      // Nodes with soft halo
-      pts.forEach((p, idx) => {
-        const col = idx === 2 || idx % 2 === 0 ? `${r1},${g1},${b1}` : `${r2},${g2},${b2}`;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r * 2.1, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${col}, 0.14)`;
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = "#FFFFFF";
-        ctx.fill();
-        ctx.strokeStyle = `rgb(${col})`;
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        if (idx === 2) {
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
-          ctx.fillStyle = `rgb(${col})`;
-          ctx.fill();
-        }
-      });
+      if (m.id === "systems") {
+        drawSystemsGraph(ctx, w, h, t, prefersReduced);
+      } else if (m.id === "cloud") {
+        drawCloudGraph(ctx, w, h, t, prefersReduced);
+      } else if (m.id === "product") {
+        drawProductGraph(ctx, w, h, t, prefersReduced);
+      } else {
+        drawAiGraph(ctx, w, h, t, prefersReduced);
+      }
 
       if (!prefersReduced) {
         rafId = requestAnimationFrame(draw);

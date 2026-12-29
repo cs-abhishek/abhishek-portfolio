@@ -153,18 +153,14 @@ export function SiteShell({
           }`}
         >
           <div className="mx-auto flex h-full max-w-[1140px] items-center justify-between px-4 sm:px-6">
-            {/* Left: prismatic AK mark + email copy pill */}
+            {/* Left: clean CS-Abhi wordmark + email copy pill */}
             <div className="flex items-center gap-3">
               <Link
                 href="/"
-                aria-label="Abhishek Kumar home"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xs font-bold tracking-tight text-white shadow-[0_6px_18px_-6px_var(--lens-shadow)] transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/20"
-                style={{
-                  background:
-                    "linear-gradient(135deg, #0F172A 0%, #1E293B 55%, var(--lens-from) 150%)",
-                }}
+                aria-label="CS-Abhi home"
+                className="shrink-0 whitespace-nowrap text-base font-extrabold tracking-[-0.03em] text-[#0F172A] transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/20 sm:text-lg"
               >
-                AK
+                CS-<span className="lens-gradient-text">Abhi</span>
               </Link>
               <button
                 type="button"
