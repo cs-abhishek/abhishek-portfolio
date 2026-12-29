@@ -17,9 +17,11 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#F7F7F5",
+          background:
+            "radial-gradient(50% 60% at 15% 15%, rgba(255, 107, 53, 0.22) 0%, transparent 70%), radial-gradient(55% 65% at 88% 20%, rgba(124, 58, 237, 0.22) 0%, transparent 70%), radial-gradient(50% 55% at 65% 90%, rgba(16, 185, 129, 0.16) 0%, transparent 72%)",
+          backgroundColor: "#F8F8FA",
           padding: "64px 72px",
-          color: "#111111",
+          color: "#0F172A",
           fontFamily: "sans-serif",
         }}
       >
@@ -34,10 +36,10 @@ export default function OpenGraphImage() {
           <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
             <div
               style={{
-                width: "44px",
-                height: "44px",
-                borderRadius: "12px",
-                backgroundColor: "#111111",
+                width: "46px",
+                height: "46px",
+                borderRadius: "14px",
+                background: "linear-gradient(135deg, #0F172A 0%, #F26419 135%)",
                 color: "#FFFFFF",
                 display: "flex",
                 alignItems: "center",
@@ -48,7 +50,7 @@ export default function OpenGraphImage() {
             >
               AK
             </div>
-            <div style={{ fontSize: "22px", color: "#4B5563", fontWeight: 500 }}>
+            <div style={{ fontSize: "22px", color: "#475569", fontWeight: 600 }}>
               ak2952001@gmail.com
             </div>
           </div>
@@ -60,10 +62,11 @@ export default function OpenGraphImage() {
               gap: "10px",
               padding: "10px 20px",
               borderRadius: "9999px",
-              border: "1px solid #E9E9E6",
-              backgroundColor: "#FFFFFF",
+              border: "1px solid rgba(16, 185, 129, 0.3)",
+              backgroundColor: "rgba(255, 255, 255, 0.85)",
               fontSize: "18px",
-              color: "#111111",
+              color: "#0F172A",
+              fontWeight: 600,
             }}
           >
             <div
@@ -71,33 +74,33 @@ export default function OpenGraphImage() {
                 width: "10px",
                 height: "10px",
                 borderRadius: "9999px",
-                backgroundColor: "#16A34A",
+                backgroundColor: "#10B981",
               }}
             />
             Open to 2027 roles
           </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "16px", maxWidth: "920px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "16px", maxWidth: "940px" }}>
           <div
             style={{
               fontSize: "74px",
-              fontWeight: 700,
-              lineHeight: 1.06,
-              letterSpacing: "-0.035em",
+              fontWeight: 800,
+              lineHeight: 1.05,
+              letterSpacing: "-0.04em",
               display: "flex",
               flexDirection: "column",
             }}
           >
             <span>Hi, I&apos;m Abhishek!</span>
             <span style={{ display: "flex", gap: "16px" }}>
-              <span style={{ color: "#9A9AA0", fontWeight: 500 }}>I&apos;m a</span>
+              <span style={{ color: "#94A3B8", fontWeight: 500 }}>I&apos;m a</span>
               <span>Software Engineer</span>
             </span>
             <span style={{ color: "#F26419" }}>building systems &amp; cloud.</span>
           </div>
-          <div style={{ fontSize: "24px", color: "#4B5563", lineHeight: 1.4, marginTop: "8px" }}>
-            B.Tech CSE · Galgotias University · React/Next.js · C++17 · AWS · AI Research
+          <div style={{ fontSize: "24px", color: "#475569", lineHeight: 1.4, marginTop: "8px" }}>
+            512-Node C++17 Engine · Hybrid AWS &amp; K8s · Enterprise Next.js · ARC Prize 2026
           </div>
         </div>
 
@@ -106,10 +109,10 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid #E5E5E0",
+            borderTop: "1px solid rgba(15, 23, 42, 0.1)",
             paddingTop: "24px",
             fontSize: "20px",
-            color: "#71717A",
+            color: "#64748B",
           }}
         >
           <span>abhishek-portfolio-five-lac.vercel.app</span>

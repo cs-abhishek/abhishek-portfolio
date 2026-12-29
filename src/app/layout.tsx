@@ -20,7 +20,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#F7F7F5",
+  themeColor: "#F8F8FA",
   width: "device-width",
   initialScale: 1,
 };
@@ -76,9 +76,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-lens="all"
       className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-[#F7F7F5] text-[#111111] antialiased">
+      <body className="min-h-screen bg-[#F8F8FA] text-[#0F172A] antialiased">
+        <div className="aurora-light" aria-hidden="true" />
+        <div className="aurora-sheen" aria-hidden="true" />
         <SiteShell hasPortrait={hasPortrait} hasResume={hasResume}>
           {children}
         </SiteShell>

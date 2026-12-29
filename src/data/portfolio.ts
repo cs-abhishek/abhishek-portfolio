@@ -108,7 +108,10 @@ export interface MusicItem {
   title: string;
   artist: string;
   tag: string;
-  tone: "warm" | "ink" | "stone";
+  tone: "cosmic" | "crimson" | "amber";
+  accentFrom: string;
+  accentTo: string;
+  duration: string;
 }
 
 export const SITE_CONFIG = {
@@ -245,19 +248,28 @@ export const MUSIC_FAVORITES: MusicItem[] = [
     title: "Main on End",
     artist: "Alan Silvestri",
     tag: "Deep-work score",
-    tone: "warm",
+    tone: "cosmic",
+    accentFrom: "#312E81",
+    accentTo: "#F59E0B",
+    duration: "3:12",
   },
   {
     title: "Starboy",
     artist: "The Weeknd",
     tag: "Late-night coding",
-    tone: "ink",
+    tone: "crimson",
+    accentFrom: "#BE123C",
+    accentTo: "#7C3AED",
+    duration: "3:50",
   },
   {
-    title: "Orchestral Focus",
-    artist: "Film & game scores",
+    title: "Game of Thrones",
+    artist: "Ramin Djawadi",
     tag: "Systems sessions",
-    tone: "stone",
+    tone: "amber",
+    accentFrom: "#0F172A",
+    accentTo: "#D97706",
+    duration: "1:46",
   },
 ];
 
@@ -265,6 +277,125 @@ export const BOOK_ITEM = {
   title: "Steve Jobs",
   author: "Walter Isaacson",
   note: "Craft, taste, and obsessing over the details users feel before they consciously notice them.",
+  exploring: ["Sapiens", "Persuasion"],
+};
+
+export type ProjectColorFamily = "cobalt" | "emerald" | "botanical" | "amber" | "violet" | "sky";
+
+export const PROJECT_THEMES: Record<
+  string,
+  { family: ProjectColorFamily; matBg: string; border: string; badgeBg: string; badgeText: string; bannerBg: string; dot: string }
+> = {
+  "netdiag-sim": {
+    family: "cobalt",
+    matBg: "linear-gradient(135deg, #E0F2FE 0%, #DBEAFE 52%, #E0E7FF 100%)",
+    border: "rgba(37, 99, 235, 0.22)",
+    badgeBg: "#EFF6FF",
+    badgeText: "#1D4ED8",
+    bannerBg: "radial-gradient(60% 90% at 18% 20%, rgba(59,130,246,0.22), transparent 70%), radial-gradient(50% 80% at 88% 80%, rgba(6,182,212,0.18), transparent 72%), #FFFFFF",
+    dot: "#2563EB",
+  },
+  hybridbridge: {
+    family: "emerald",
+    matBg: "linear-gradient(135deg, #D1FAE5 0%, #CCFBF1 52%, #E0F2FE 100%)",
+    border: "rgba(5, 150, 105, 0.24)",
+    badgeBg: "#ECFDF5",
+    badgeText: "#047857",
+    bannerBg: "radial-gradient(60% 90% at 18% 20%, rgba(16,185,129,0.22), transparent 70%), radial-gradient(50% 80% at 88% 80%, rgba(14,165,233,0.18), transparent 72%), #FFFFFF",
+    dot: "#059669",
+  },
+  vrikshup: {
+    family: "botanical",
+    matBg: "linear-gradient(135deg, #DCFCE7 0%, #FEF3C7 100%)",
+    border: "rgba(21, 128, 61, 0.2)",
+    badgeBg: "#F0FDF4",
+    badgeText: "#15803D",
+    bannerBg: "radial-gradient(60% 90% at 18% 20%, rgba(34,197,94,0.2), transparent 70%), radial-gradient(50% 80% at 88% 80%, rgba(245,158,11,0.18), transparent 72%), #FFFFFF",
+    dot: "#16A34A",
+  },
+  "algoviz-studio": {
+    family: "sky",
+    matBg: "linear-gradient(135deg, #E0F2FE 0%, #EDE9FE 100%)",
+    border: "rgba(14, 165, 233, 0.22)",
+    badgeBg: "#F0F9FF",
+    badgeText: "#0369A1",
+    bannerBg: "radial-gradient(60% 90% at 18% 20%, rgba(14,165,233,0.2), transparent 70%), radial-gradient(50% 80% at 88% 80%, rgba(139,92,246,0.18), transparent 72%), #FFFFFF",
+    dot: "#0284C7",
+  },
+  "arc-capstone": {
+    family: "violet",
+    matBg: "linear-gradient(135deg, #EDE9FE 0%, #FCE7F3 100%)",
+    border: "rgba(124, 58, 237, 0.22)",
+    badgeBg: "#F5F3FF",
+    badgeText: "#6D28D9",
+    bannerBg: "radial-gradient(60% 90% at 18% 20%, rgba(124,58,237,0.22), transparent 70%), radial-gradient(50% 80% at 88% 80%, rgba(236,72,153,0.18), transparent 72%), #FFFFFF",
+    dot: "#7C3AED",
+  },
+  "global-news-pulse": {
+    family: "violet",
+    matBg: "linear-gradient(135deg, #F3E8FF 0%, #E0E7FF 52%, #FCE7F3 100%)",
+    border: "rgba(168, 85, 247, 0.22)",
+    badgeBg: "#FAF5FF",
+    badgeText: "#7E22CE",
+    bannerBg: "radial-gradient(60% 90% at 18% 20%, rgba(168,85,247,0.22), transparent 70%), radial-gradient(50% 80% at 88% 80%, rgba(59,130,246,0.18), transparent 72%), #FFFFFF",
+    dot: "#9333EA",
+  },
+  moonfo: {
+    family: "amber",
+    matBg: "linear-gradient(135deg, #FFEDD5 0%, #DBEAFE 100%)",
+    border: "rgba(242, 100, 25, 0.22)",
+    badgeBg: "#FFF7ED",
+    badgeText: "#C2410C",
+    bannerBg: "radial-gradient(60% 90% at 18% 20%, rgba(242,100,25,0.2), transparent 70%), radial-gradient(50% 80% at 88% 80%, rgba(59,130,246,0.16), transparent 72%), #FFFFFF",
+    dot: "#F26419",
+  },
+  "train-traffic-control": {
+    family: "amber",
+    matBg: "linear-gradient(135deg, #FEF3C7 0%, #CCFBF1 100%)",
+    border: "rgba(217, 119, 6, 0.22)",
+    badgeBg: "#FFFBEB",
+    badgeText: "#B45309",
+    bannerBg: "radial-gradient(60% 90% at 18% 20%, rgba(217,119,6,0.2), transparent 70%), radial-gradient(50% 80% at 88% 80%, rgba(20,184,166,0.18), transparent 72%), #FFFFFF",
+    dot: "#D97706",
+  },
+};
+
+export const SKILL_DOMAIN_STYLES: Record<string, { bg: string; border: string; text: string; dot: string; chipHover: string }> = {
+  frontend: {
+    bg: "#EFF6FF",
+    border: "rgba(37, 99, 235, 0.18)",
+    text: "#1D4ED8",
+    dot: "#2563EB",
+    chipHover: "hover:border-blue-400 hover:bg-blue-50 hover:text-blue-700",
+  },
+  backend: {
+    bg: "#ECFDF5",
+    border: "rgba(5, 150, 105, 0.18)",
+    text: "#047857",
+    dot: "#059669",
+    chipHover: "hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-700",
+  },
+  systems: {
+    bg: "#FFF7ED",
+    border: "rgba(242, 100, 25, 0.2)",
+    text: "#C2410C",
+    dot: "#F26419",
+    chipHover: "hover:border-orange-400 hover:bg-orange-50 hover:text-orange-700",
+  },
+  cloud: {
+    bg: "#F0FDFA",
+    border: "rgba(13, 148, 136, 0.2)",
+    text: "#0F766E",
+    dot: "#0D9488",
+    chipHover: "hover:border-teal-400 hover:bg-teal-50 hover:text-teal-700",
+  },
+  ai: {
+    bg: "#F5F3FF",
+    border: "rgba(124, 58, 237, 0.2)",
+    text: "#6D28D9",
+    dot: "#7C3AED",
+    chipHover: "hover:border-violet-400 hover:bg-violet-50 hover:text-violet-700",
+  },
 };
 
 export const IMPACT_METRICS = [

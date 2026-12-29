@@ -5,40 +5,87 @@
   --font-display: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
 
-  --color-paper: #f7f7f5;
+  --color-paper: #f8f8fa;
   --color-card: #ffffff;
-  --color-mat: #f0f0ed;
-  --color-hairline: #e9e9e6;
-  --color-hairline-hover: #d6d6d1;
-  --color-ink: #111111;
-  --color-ink-muted: #9a9aa0;
-  --color-body: #4b5563;
-  --color-caption: #71717a;
-  --color-accent: #f26419;
-  --color-accent-hover: #dc530d;
-  --color-status: #16a34a;
+  --color-mat: #f1f2f6;
+  --color-hairline: rgba(17, 24, 39, 0.08);
+  --color-ink: #0f172a;
+  --color-ink-muted: #94a3b8;
+  --color-body: #475569;
+  --color-caption: #64748b;
+  --color-accent: var(--lens-from);
 }
 
-:root {
+/* ============================================================
+   DYNAMIC LENS-DRIVEN PRISMATIC COLOR ENGINE
+============================================================ */
+:root,
+html[data-lens="all"] {
   color-scheme: light;
-  --bg-paper: #f7f7f5;
-  --bg-card: #ffffff;
-  --bg-mat: #f0f0ed;
-  --border-hairline: #e9e9e6;
-  --border-hover: #d6d6d1;
-  --ink: #111111;
-  --ink-muted: #9a9aa0;
-  --body: #4b5563;
-  --caption: #71717a;
-  --accent: #f26419;
-  --accent-hover: #dc530d;
-  --status: #16a34a;
+  --bg-paper: #f8f8fa;
+  --lens-from: #f26419;
+  --lens-mid: #7c3aed;
+  --lens-to: #2563eb;
+  --lens-glow-a: rgba(255, 107, 53, 0.18);
+  --lens-glow-b: rgba(139, 92, 246, 0.17);
+  --lens-glow-c: rgba(59, 130, 246, 0.15);
+  --lens-soft-bg: rgba(242, 100, 25, 0.08);
+  --lens-border: rgba(124, 58, 237, 0.34);
+  --lens-shadow: rgba(124, 58, 237, 0.12);
+}
+
+html[data-lens="fullstack"] {
+  --lens-from: #2563eb;
+  --lens-mid: #0891b2;
+  --lens-to: #06b6d4;
+  --lens-glow-a: rgba(37, 99, 235, 0.2);
+  --lens-glow-b: rgba(6, 182, 212, 0.18);
+  --lens-glow-c: rgba(99, 102, 241, 0.14);
+  --lens-soft-bg: rgba(37, 99, 235, 0.08);
+  --lens-border: rgba(37, 99, 235, 0.36);
+  --lens-shadow: rgba(37, 99, 235, 0.14);
+}
+
+html[data-lens="cloud"] {
+  --lens-from: #059669;
+  --lens-mid: #0d9488;
+  --lens-to: #0ea5e9;
+  --lens-glow-a: rgba(16, 185, 129, 0.2);
+  --lens-glow-b: rgba(14, 165, 233, 0.18);
+  --lens-glow-c: rgba(52, 211, 153, 0.14);
+  --lens-soft-bg: rgba(5, 150, 105, 0.09);
+  --lens-border: rgba(5, 150, 105, 0.36);
+  --lens-shadow: rgba(14, 165, 233, 0.13);
+}
+
+html[data-lens="systems"] {
+  --lens-from: #f26419;
+  --lens-mid: #ea580c;
+  --lens-to: #d97706;
+  --lens-glow-a: rgba(242, 100, 25, 0.2);
+  --lens-glow-b: rgba(245, 158, 11, 0.18);
+  --lens-glow-c: rgba(251, 113, 133, 0.12);
+  --lens-soft-bg: rgba(242, 100, 25, 0.09);
+  --lens-border: rgba(242, 100, 25, 0.36);
+  --lens-shadow: rgba(242, 100, 25, 0.14);
+}
+
+html[data-lens="ai"] {
+  --lens-from: #7c3aed;
+  --lens-mid: #a855f7;
+  --lens-to: #ec4899;
+  --lens-glow-a: rgba(124, 58, 237, 0.2);
+  --lens-glow-b: rgba(236, 72, 153, 0.17);
+  --lens-glow-c: rgba(59, 130, 246, 0.13);
+  --lens-soft-bg: rgba(124, 58, 237, 0.09);
+  --lens-border: rgba(124, 58, 237, 0.38);
+  --lens-shadow: rgba(236, 72, 153, 0.12);
 }
 
 html {
   scroll-behavior: smooth;
   background-color: var(--bg-paper);
-  color: var(--ink);
+  color: #0f172a;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -48,8 +95,8 @@ html {
 }
 
 body {
-  background-color: #f7f7f5;
-  color: #111111;
+  background-color: #f8f8fa;
+  color: #0f172a;
   font-family: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -57,8 +104,8 @@ body {
 }
 
 ::selection {
-  background: rgba(242, 100, 25, 0.16);
-  color: #111111;
+  background: color-mix(in srgb, var(--lens-from) 20%, transparent);
+  color: #0f172a;
 }
 
 ::-webkit-scrollbar {
@@ -67,39 +114,299 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f7f7f5;
+  background: #f8f8fa;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d6d6d1;
+  background: #cbd5e1;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a1a1aa;
+  background: #94a3b8;
 }
 
-/* Signature editorial Bento card */
+/* ============================================================
+   LIVING CHROMATIC AURORA BACKDROP (Light Studio)
+============================================================ */
+.aurora-light {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(48% 42% at 14% 8%, var(--lens-glow-a), transparent 72%),
+    radial-gradient(44% 40% at 86% 12%, var(--lens-glow-b), transparent 72%),
+    radial-gradient(42% 38% at 54% 88%, rgba(16, 185, 129, 0.11), transparent 75%),
+    radial-gradient(38% 34% at 84% 72%, var(--lens-glow-c), transparent 72%);
+  transition: background 0.6s ease;
+  animation: lightAuroraDrift 24s ease-in-out infinite alternate;
+}
+
+.aurora-sheen {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.52) 0%, transparent 38%, rgba(255, 255, 255, 0.25) 70%, transparent 100%),
+    radial-gradient(circle at 1px 1px, rgba(15, 23, 42, 0.045) 1px, transparent 0);
+  background-size: 100% 100%, 28px 28px;
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 50%, rgba(0, 0, 0, 0.18) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 50%, rgba(0, 0, 0, 0.18) 100%);
+}
+
+@keyframes lightAuroraDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-1.5%, 1.2%, 0) scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-light {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   FROSTED ACRYLIC & IRIDESCENT CARDS
+============================================================ */
 .bento-card {
-  background: #ffffff;
-  border: 1px solid #e9e9e6;
-  border-radius: 24px;
-  box-shadow: 0 1px 2px rgba(17, 17, 17, 0.03);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  position: relative;
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 26px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 14px 36px -20px rgba(15, 23, 42, 0.12),
+    0 0 0 1px rgba(15, 23, 42, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .bento-card-interactive:hover {
-  border-color: #d6d6d1;
-  box-shadow: 0 6px 20px rgba(17, 17, 17, 0.05);
   transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 18px 40px -18px var(--lens-shadow),
+    0 6px 18px -8px rgba(15, 23, 42, 0.08),
+    0 0 0 1px rgba(15, 23, 42, 0.09);
 }
 
-/* Tabular telemetry typography */
+/* Pointer-reactive iridescent prism card */
+.prism-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 14px 36px -22px rgba(15, 23, 42, 0.14),
+    0 0 0 1px rgba(15, 23, 42, 0.06);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.prism-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    color-mix(in srgb, var(--prism-tint, var(--lens-from)) 12%, transparent),
+    transparent 52%
+  );
+  z-index: 0;
+}
+
+.prism-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    280px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    var(--lens-from),
+    var(--lens-mid) 42%,
+    var(--lens-to) 75%,
+    transparent 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: 2;
+}
+
+.prism-card:hover::before,
+.prism-card:hover::after {
+  opacity: 1;
+}
+
+.prism-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 20px 44px -20px var(--lens-shadow),
+    0 8px 20px -10px rgba(15, 23, 42, 0.1),
+    0 0 0 1px rgba(15, 23, 42, 0.08);
+}
+
+/* ============================================================
+   ANIMATED PRISMATIC GRADIENT TEXT & BUTTONS
+============================================================ */
+.lens-gradient-text {
+  background-image: linear-gradient(
+    110deg,
+    var(--lens-from) 0%,
+    var(--lens-mid) 48%,
+    var(--lens-to) 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: prismTextShift 7s ease-in-out infinite alternate;
+}
+
+@keyframes prismTextShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lens-gradient-text {
+    animation: none;
+  }
+}
+
+.btn-prism-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-prism-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 48%,
+    transparent 74%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s ease;
+  pointer-events: none;
+}
+
+.btn-prism-shimmer:hover::after {
+  transform: translateX(120%);
+}
+
+/* ============================================================
+   AUDIO EQUALIZER & VINYL SPIN & RADAR PULSE
+============================================================ */
+@keyframes eqBounce {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eqBounce 0.9s ease-in-out infinite;
+}
+
+@keyframes vinylSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vinyl-spin {
+  animation: vinylSpin 9s linear infinite;
+}
+
+@keyframes radarPulse {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.radar-ring {
+  transform-origin: center;
+  animation: radarPulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eq-bar,
+  .vinyl-spin,
+  .radar-ring {
+    animation: none;
+  }
+}
+
+/* Glossy diagonal mat sheen on project cards */
+.mat-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.mat-sheen::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    120deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.48) 50%,
+    transparent 60%
+  );
+  transform: translateX(-60%) rotate(8deg);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.group:hover .mat-sheen::after {
+  transform: translateX(65%) rotate(8deg);
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Crisp light-mode Mermaid diagram SVG container */
 .mermaid-host svg {
   max-width: 100%;
   height: auto;
